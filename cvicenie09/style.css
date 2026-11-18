@@ -1,0 +1,50 @@
+
+body {
+    margin: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+h1 {
+    color: #333;
+}
+
+form {
+    margin-bottom: 15px;
+}
+
+input,
+button {
+    padding: 8px;
+    margin: 3px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th,
+td {
+    padding: 8px;
+    border: 1px solid #999;
+}
+
+th {
+    background-color: #ddd;
+}
+
+[hidden] {
+    display: none;
+}
+
+.chyba404 {
+    margin-top: 100px;
+    text-align: center;
+}
+
+.chyba404 a {
+    color: #333;
+}
+
