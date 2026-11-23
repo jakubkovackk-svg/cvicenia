@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hostiteľ: 127.0.0.1
--- Čas generovania: St 18.Nov 2026, 23:40
+-- Čas generovania: Po 23.Nov 2026, 13:08
 -- Verzia serveru: 10.4.32-MariaDB
 -- Verzia PHP: 8.2.12
 
@@ -47,7 +47,30 @@ INSERT INTO `knihy` (`id`, `nazov`, `autor`, `rok`, `cena`) VALUES
 (12, 'saaaaa', 'wsss', 6, 9988.00),
 (13, 'dd', 'sss', 1111, 222.00),
 (14, 'a', 'aaa', 12, 2.00),
-(15, 'AAS', 'W', 3, 222.00);
+(15, 'AAS', 'W', 3, 222.00),
+(16, 'eeeeeee', 'rrrrrrr', 6, 282.00);
+
+-- --------------------------------------------------------
+
+--
+-- Štruktúra tabuľky pre tabuľku `pouzivatelia`
+--
+
+CREATE TABLE `pouzivatelia` (
+  `id` int(11) NOT NULL,
+  `meno` varchar(100) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `heslo_hash` varchar(255) NOT NULL,
+  `vytvoreny` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Sťahujem dáta pre tabuľku `pouzivatelia`
+--
+
+INSERT INTO `pouzivatelia` (`id`, `meno`, `email`, `heslo_hash`, `vytvoreny`) VALUES
+(2, 'pavol', 'palko2@mail.com', '$2b$10$79yJNacrEo.Q8pqjZ2WF5O8ImU7nWpOt3fuYo0uPQOsXhVUgywf2u', '2026-11-23 10:15:40'),
+(4, 'Jakub', 'kubko@gmail.com', '$2b$10$GJUFvSZ0LI4XwSUhs/SuT.V2BaDpLsXN7fQn5UHORgHmVD4RIV9KW', '2026-11-23 10:17:59');
 
 --
 -- Kľúče pre exportované tabuľky
@@ -60,6 +83,13 @@ ALTER TABLE `knihy`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexy pre tabuľku `pouzivatelia`
+--
+ALTER TABLE `pouzivatelia`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
 -- AUTO_INCREMENT pre exportované tabuľky
 --
 
@@ -67,9 +97,16 @@ ALTER TABLE `knihy`
 -- AUTO_INCREMENT pre tabuľku `knihy`
 --
 ALTER TABLE `knihy`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+
+--
+-- AUTO_INCREMENT pre tabuľku `pouzivatelia`
+--
+ALTER TABLE `pouzivatelia`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
